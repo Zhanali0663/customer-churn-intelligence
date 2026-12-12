@@ -37,8 +37,8 @@ jobs:
         run: uv run pytest --cov --cov-report=term-missing --cov-report=xml
       - name: Dependency audit
         run: |
-          uv export --no-default-groups --no-hashes --format requirements-txt > /tmp/req.txt
-          uvx pip-audit -r /tmp/req.txt --disable-pip
+          uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt > /tmp/req.txt
+          uvx pip-audit -r /tmp/req.txt --disable-pip --no-deps
 
   docker:
     name: Build image + smoke test
