@@ -47,7 +47,8 @@ jobs:
       - name: Build
         run: docker build -t churn-intel:ci .
       - name: Image size
-        run: docker image inspect churn-intel:ci --format '{{.Size}}' | awk '{printf "image size: %.0f MB\n", $1/1e6}'
+        run: |
+          docker image inspect churn-intel:ci --format '{{.Size}}' | awk '{printf "image size: %.0f MB\n", $1/1e6}'
       - name: Run and wait for /ready
         run: |
           docker run -d --name api -p 8000:8000 churn-intel:ci

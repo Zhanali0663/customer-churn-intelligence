@@ -3,7 +3,6 @@
 [![CI](https://github.com/Zhanali0663/customer-churn-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Zhanali0663/customer-churn-intelligence/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/Zhanali/customer-churn-intelligence)
 
 **Which customers of an online retailer will stop buying in the next 90 days — and is it worth paying to keep them?**
 
@@ -12,8 +11,8 @@ An end-to-end, production-style ML system built on **~800k real e-commerce trans
 validation, the models, the business decision rule and the serving stack are all built from raw
 invoice lines.
 
-> **Live demo:** score any customer, run what-if scenarios and plan a retention campaign →
-> [Hugging Face Space](https://huggingface.co/spaces/Zhanali/customer-churn-intelligence)
+> **Interactive demo:** score any customer, run what-if scenarios and plan a retention campaign:
+> `uv run --group demo python app/app.py`
 
 ## Results at a glance
 
@@ -87,7 +86,7 @@ flowchart LR
     F --> G[evaluation<br/>bootstrap CI · calibration · SHAP · profit]
     F --> H[artifacts<br/>lightgbm.txt · gru.onnx]
     H --> I[FastAPI + ONNX Runtime<br/>Docker]
-    H --> J[Gradio demo<br/>HF Spaces]
+    H --> J[Gradio demo]
 ```
 
 ## Reproduce
@@ -138,7 +137,7 @@ src/churn_intel/
   models/        tabular ladder + Optuna, PyTorch GRU, training protocol, ONNX export
   evaluation/    metrics + bootstrap, business economics, report & figures
   serving/       predictor (LightGBM + ONNX Runtime) and FastAPI app
-app/             Gradio demo (Hugging Face Space)
+app/             Gradio demo
 docs/            ADRs, data card, model card
 reports/         RESULTS.md, figures, metrics (generated)
 tests/           pytest + Hypothesis
