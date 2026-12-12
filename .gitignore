@@ -23,3 +23,4 @@ models/*.joblib
 .DS_Store
 
 reports/train_log.txt
+space_build/
