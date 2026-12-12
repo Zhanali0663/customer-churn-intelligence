@@ -1,0 +1,6 @@
+* text=auto eol=lf
+models/lightgbm.txt -text
+*.png binary
+*.parquet binary
+*.npz binary
+*.onnx binary

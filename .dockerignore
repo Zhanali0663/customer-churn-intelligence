@@ -1,0 +1,13 @@
+.venv
+.uv-cache
+data
+notebooks
+reports
+tests
+app
+docs
+.git
+.github
+**/__pycache__
+*.md
+!README.md

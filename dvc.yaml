@@ -1,0 +1,48 @@
+# Reproducible pipeline: `uv run dvc repro` re-runs only stages whose inputs/params changed.
+stages:
+  data:
+    cmd: uv run churn data
+    deps: [src/churn_intel/data]
+    params: [data]
+    outs: [data/raw/online_retail_ii.zip, data/interim/transactions.parquet]
+    metrics: [{reports/metrics/cleaning.json: {cache: false}}]
+
+  features:
+    cmd: uv run churn features
+    deps: [data/interim/transactions.parquet, src/churn_intel/features]
+    params: [labels, split, features]
+    outs: [data/processed/features.parquet, data/processed/sequences.npz]
+
+  analyze:
+    cmd: uv run churn analyze
+    deps: [data/interim/transactions.parquet, src/churn_intel/analytics]
+    outs:
+      - reports/metrics/cohort_retention.csv: {cache: false}
+      - reports/metrics/rfm_segments.csv: {cache: false}
+      - reports/metrics/monthly_kpis.csv: {cache: false}
+
+  train:
+    cmd: uv run churn train
+    deps: [data/processed/features.parquet, data/processed/sequences.npz, src/churn_intel/models]
+    params: [seed, train]
+    outs:
+      - models/lightgbm.txt: {cache: false}
+      - models/gru.onnx: {cache: false}
+      - models/model_meta.json: {cache: false}
+      - data/processed/test_predictions.parquet
+    metrics: [{reports/metrics/metrics.json: {cache: false}}]
+
+  package:
+    cmd: uv run churn package
+    deps: [data/interim/transactions.parquet, models/lightgbm.txt, reports/metrics/metrics.json]
+    outs:
+      - models/latest_snapshot.parquet: {cache: false}
+      - models/latest_sequences.npz: {cache: false}
+
+  report:
+    cmd: uv run churn report
+    deps: [data/processed/test_predictions.parquet, reports/metrics, src/churn_intel/evaluation]
+    params: [business]
+    outs:
+      - reports/figures: {cache: false}
+      - reports/RESULTS.md: {cache: false}

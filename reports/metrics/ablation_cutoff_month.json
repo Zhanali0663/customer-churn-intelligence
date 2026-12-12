@@ -1,0 +1,10 @@
+{
+  "all features": {
+    "pr_auc": 0.7825,
+    "roc_auc": 0.7874
+  },
+  "without cutoff_month": {
+    "pr_auc": 0.7677,
+    "roc_auc": 0.7828
+  }
+}

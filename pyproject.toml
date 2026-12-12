@@ -1,0 +1,134 @@
+[project]
+name = "churn-intel"
+version = "1.0.0"
+description = "Customer churn intelligence on raw e-commerce transactions: leakage-safe labels, model ladder (LogReg -> LightGBM -> PyTorch GRU), calibration, SHAP, profit-optimal retention targeting, FastAPI + ONNX serving."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.14"
+# Runtime dependencies = what the *serving* image needs, nothing more (no torch, optuna, shap...).
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "lightgbm>=4.5",
+    "onnxruntime>=1.19",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+churn = "churn_intel.cli:app"
+
+[dependency-groups]
+# Everything needed to rebuild data, features, models and reports from scratch.
+pipeline = [
+    "polars>=1.10",
+    "duckdb>=1.1",
+    "openpyxl>=3.1",
+    "fastexcel>=0.11",
+    "scikit-learn>=1.5",
+    "optuna>=4.0",
+    "shap>=0.46",
+    "matplotlib>=3.9",
+    "typer>=0.12",
+    "tqdm>=4.66",
+    "joblib>=1.4",
+]
+dl = [
+    "torch>=2.5",
+    "onnx>=1.17",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.112",
+    "httpx>=0.27",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "pandas-stubs>=2.2",
+    "types-PyYAML>=6.0",
+    "pre-commit>=4.0",
+]
+demo = [
+    "gradio>=5.0",
+]
+
+[tool.uv]
+default-groups = ["pipeline", "dl", "dev"]
+# Keep every downloaded package inside the project folder: deleting the folder frees all space.
+cache-dir = ".uv-cache"
+python-downloads = "never"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/churn_intel"]
+
+# ---------------------------------------------------------------- quality
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+src = ["src", "tests", "app"]
+extend-exclude = [".uv-cache", "space_build", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PTH", "RUF", "NPY", "PD"]
+ignore = [
+    "PD010",  # false positive on Polars `pivot`
+    "NPY002",  # global seeding is deliberate for reproducible torch/numpy runs
+    "N803",   # sklearn convention: `X` for feature matrices
+    "N806",   # same, for local variables
+    "RUF001", # allow unicode in strings (arrows, +/-) in report text
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+files = ["src/churn_intel"]
+exclude = ["src/churn_intel/models/torch_seq.py"]
+
+[[tool.mypy.overrides]]
+module = ["churn_intel.models.*", "churn_intel.explain.*", "churn_intel.evaluation.report"]
+disallow_untyped_calls = false
+warn_return_any = false
+
+# Plotting code only: pandas/matplotlib stubs are too loose to be worth fighting.
+[[tool.mypy.overrides]]
+module = ["churn_intel.evaluation.report"]
+disable_error_code = ["call-overload", "name-defined", "index"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = ["slow: needs the processed dataset / trained artifacts"]
+
+[tool.coverage.run]
+branch = true
+source = ["churn_intel"]
+# Entry points, plotting, download and training loops are exercised by running the pipeline.
+omit = [
+    "src/churn_intel/cli.py",
+    "src/churn_intel/evaluation/report.py",
+    "src/churn_intel/data/download.py",
+    "src/churn_intel/models/train.py",
+    "src/churn_intel/models/torch_seq.py",
+]
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true

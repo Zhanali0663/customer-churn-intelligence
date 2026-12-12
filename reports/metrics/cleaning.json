@@ -1,0 +1,15 @@
+{
+  "rows_raw": 1067371,
+  "removed_exact_duplicates": 34335,
+  "removed_missing_customer_id": 235151,
+  "removed_non_product_codes": 3662,
+  "removed_non_positive_price": 60,
+  "removed_zero_quantity": 0,
+  "rows_clean": 794163,
+  "customers": 5875,
+  "invoices": 43876,
+  "return_line_share": 0.0221,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "net_revenue": 16358614.54
+}

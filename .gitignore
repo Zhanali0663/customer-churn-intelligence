@@ -1,0 +1,25 @@
+# environments & caches (everything stays inside the project folder)
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# data is reproducible from the pinned URL + checksum (`churn data`) / tracked by DVC
+/data/
+.dvc/cache/
+.dvc/tmp/
+
+# models: small serving artifacts ARE committed so the API, Docker image and demo work out of the box
+models/*.joblib
+
+.env
+.DS_Store
+
+reports/train_log.txt

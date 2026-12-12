@@ -1,0 +1,8 @@
+policy,contacted,realised_profit,churners_reached
+Do nothing,0,0.0,0
+Contact everyone,8650,-125377.62287500002,4643
+Random (same budget as model),988,-10463.098125,553
+Rule: longest recency (same budget),988,108.54874999999984,746
+Model: highest churn prob (same budget),988,2702.13375,832
+Model: expected profit > 0,988,7757.843499999999,703
+Oracle (perfect foresight),3874,38431.007625,3874
