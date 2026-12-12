@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  UV_PYTHON_DOWNLOADS: automatic # pyproject sets 'never' to keep local installs inside the project
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
