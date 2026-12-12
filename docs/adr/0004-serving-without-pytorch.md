@@ -17,4 +17,4 @@ image makes builds slow, images large and the attack surface wider.
 
 ## Consequences
 * Serving artifacts (`models/*.txt|onnx|json`, a few MB) are committed so the image, API tests and
-  the Hugging Face demo work without re-running the pipeline.
+  the Streamlit demo work without re-running the pipeline.

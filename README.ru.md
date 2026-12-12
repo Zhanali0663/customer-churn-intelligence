@@ -16,7 +16,7 @@ End-to-end ML-система на **~800 тыс. реальных транзак
   прирост статистически значим (paired bootstrap, 95% ДИ [+0.015, +0.036]).
 * **Деньги:** таргетинг по ожидаемой прибыли дал **+£7.8k** за 2 месяца теста, «написать всем» — **−£125k**.
 * **Продакшн:** FastAPI + ONNX Runtime (без PyTorch в образе), Docker, CI (ruff, mypy strict, pytest,
-  pip-audit, сборка и smoke-тест образа), DVC-пайплайн, интерактивное Gradio-демо.
+  pip-audit, сборка и smoke-тест образа), DVC-пайплайн, интерактивное Streamlit-демо.
 
 Подробности, графики и все решения — в [README.md](README.md) (на английском), [ADR](docs/adr/) и
 [`reports/RESULTS.md`](reports/RESULTS.md).

@@ -26,7 +26,7 @@ serve:
 	uv run uvicorn churn_intel.serving.api:app --reload --port 8000
 
 demo:
-	uv run --group demo python app/app.py
+	uv run --group demo streamlit run app/streamlit_app.py
 
 docker-build:
 	docker build -t churn-intel:latest .

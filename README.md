@@ -12,7 +12,7 @@ validation, the models, the business decision rule and the serving stack are all
 invoice lines.
 
 > **Interactive demo:** score any customer, run what-if scenarios and plan a retention campaign:
-> `uv run --group demo python app/app.py`
+> `uv run --group demo streamlit run app/streamlit_app.py`
 
 ## Results at a glance
 
@@ -86,7 +86,7 @@ flowchart LR
     F --> G[evaluation<br/>bootstrap CI · calibration · SHAP · profit]
     F --> H[artifacts<br/>lightgbm.txt · gru.onnx]
     H --> I[FastAPI + ONNX Runtime<br/>Docker]
-    H --> J[Gradio demo]
+    H --> J[Streamlit demo]
 ```
 
 ## Reproduce
@@ -137,7 +137,7 @@ src/churn_intel/
   models/        tabular ladder + Optuna, PyTorch GRU, training protocol, ONNX export
   evaluation/    metrics + bootstrap, business economics, report & figures
   serving/       predictor (LightGBM + ONNX Runtime) and FastAPI app
-app/             Gradio demo
+app/             Streamlit demo
 docs/            ADRs, data card, model card
 reports/         RESULTS.md, figures, metrics (generated)
 tests/           pytest + Hypothesis
@@ -146,7 +146,7 @@ tests/           pytest + Hypothesis
 ## Stack
 
 Python · Polars · DuckDB · pandas · scikit-learn · LightGBM · Optuna · PyTorch · ONNX Runtime ·
-SHAP · FastAPI · Pydantic · Gradio · Docker · GitHub Actions · DVC · uv · ruff · mypy · pytest · Hypothesis
+SHAP · FastAPI · Pydantic · Streamlit · Docker · GitHub Actions · DVC · uv · ruff · mypy · pytest · Hypothesis
 
 ## Data & license
 

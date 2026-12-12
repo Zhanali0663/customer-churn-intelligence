@@ -1,4 +1,4 @@
-"""Inference core shared by the FastAPI service and the Gradio demo.
+"""Inference core shared by the FastAPI service and the Streamlit demo.
 
 Loads only lightweight runtimes: LightGBM's native booster and the GRU as an ONNX graph
 (ONNX Runtime) - PyTorch is *not* needed in production.

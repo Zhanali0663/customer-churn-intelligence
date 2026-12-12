@@ -52,7 +52,7 @@ dev = [
     "pre-commit>=4.0",
 ]
 demo = [
-    "gradio>=5.0",
+    "streamlit>=1.40",
 ]
 
 [tool.uv]
@@ -81,7 +81,7 @@ packages = ["src/churn_intel"]
 target-version = "py311"
 line-length = 110
 src = ["src", "tests", "app"]
-extend-exclude = [".uv-cache", "space_build", "notebooks"]
+extend-exclude = [".uv-cache", "notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PTH", "RUF", "NPY", "PD"]
