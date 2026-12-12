@@ -3,6 +3,7 @@
 [![CI](https://github.com/Zhanali0663/customer-churn-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Zhanali0663/customer-churn-intelligence/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Live demo](https://img.shields.io/badge/live%20demo-Streamlit-ff4b4b)](https://zhanali0663-customer-churn-intelligence-appstreamlit-app-43otta.streamlit.app/)
 
 **Which customers of an online retailer will stop buying in the next 90 days — and is it worth paying to keep them?**
 
@@ -11,8 +12,9 @@ An end-to-end, production-style ML system built on **~800k real e-commerce trans
 validation, the models, the business decision rule and the serving stack are all built from raw
 invoice lines.
 
-> **Interactive demo:** score any customer, run what-if scenarios and plan a retention campaign:
-> `uv run --group demo streamlit run app/streamlit_app.py`
+> **[▶ Try the live demo](https://zhanali0663-customer-churn-intelligence-appstreamlit-app-43otta.streamlit.app/)**: score any customer, run what-if scenarios and plan a retention
+> campaign. The free app sleeps when idle; press the wake-up button and wait a minute.
+> Run it locally with `uv run --group demo streamlit run app/streamlit_app.py`
 
 ## Results at a glance
 

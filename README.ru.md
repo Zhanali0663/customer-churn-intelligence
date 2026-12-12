@@ -1,5 +1,7 @@
 # Customer Churn Intelligence (кратко на русском)
 
+**[▶ Онлайн-демо](https://zhanali0663-customer-churn-intelligence-appstreamlit-app-43otta.streamlit.app/)**
+
 **Какие клиенты интернет-магазина перестанут покупать в ближайшие 90 дней и стоит ли тратить деньги на их удержание?**
 
 End-to-end ML-система на **~800 тыс. реальных транзакций** (UCI Online Retail II). Готовой колонки

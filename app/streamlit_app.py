@@ -1,5 +1,6 @@
 """Streamlit demo: score customers, run what-if scenarios, plan a retention campaign.
 
+Live: https://zhanali0663-customer-churn-intelligence-appstreamlit-app-43otta.streamlit.app/
 Run locally with `uv run --group demo streamlit run app/streamlit_app.py`.
 Streamlit Community Cloud installs `app/requirements.txt`.
 """
